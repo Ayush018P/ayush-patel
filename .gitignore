@@ -1,0 +1,27 @@
+# Raw data pack & private metadata (do not commit)
+data/
+gps/
+stations.csv
+maintenance_log.md
+/*.pdf
+
+# Keep mandatory AI conversation exports (even if PDF)
+!ai_logs/
+!ai_logs/**
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Temporary / IDE files
+*.tmp
+*.log
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

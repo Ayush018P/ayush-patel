@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIDGELINE — Environmental Intelligence Report</title>
+<style>
+  :root {
+    --forest: #193E30;
+    --forest-2: #386B52;
+    --bg: #F4F6F2;
+    --surface: #FFFFFF;
+    --ink: #172C22;
+    --muted: #68796E;
+    --border: #DDE4DA;
+    --track: #EAECE6;
+    --blue: #396E98;
+    --blue-bg: #EEF4F8;
+    --red: #B35A49;
+    --red-bg: #FAF0EE;
+    --amber: #99691F;
+    --amber-bg: #FBF5E8;
+    --green-bg: #EDF3EF;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Sticky Navigation */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.2;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--forest);
+    background: var(--bg);
+  }
+
+  .nav-link.active {
+    color: var(--forest);
+    background: var(--green-bg);
+    border-color: var(--border);
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 5px;
+    border: 1px solid var(--forest);
+    background: var(--forest);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover { background: var(--forest-2); border-color: var(--forest-2); }
+
+  .btn-outline {
+    background: var(--surface);
+    color: var(--forest);
+    border-color: var(--border);
+  }
+
+  .btn-outline:hover {
+    background: var(--bg);
+    border-color: var(--forest);
+  }
+
+  .btn:focus-visible,
+  .nav-link:focus-visible,
+  button:focus-visible,
+  [tabindex="0"]:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 56px 24px;
+  }
+
+  section {
+    scroll-margin-top: 68px;
+    margin-bottom: 40px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* Overview & Decisions */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0 20px 0;
+  }
+
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+
+  .metric-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.1;
+  }
+
+  .metric-lbl {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+
+  .panel-priority {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #FFFFFF;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .panel-priority .eyebrow { color: #B9CEC2; }
+
+  .panel-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.25;
+  }
+
+  .panel-priority p { color: #E8F0EB; margin: 0 0 14px 0; }
+  .panel p { margin: 0 0 10px 0; font-size: 14px; }
+
+  .pill-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0 12px 0;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+  }
+
+  .p-blue  { color: var(--blue);  background: var(--blue-bg); }
+  .p-red   { color: var(--red);   background: var(--red-bg); }
+  .p-amber { color: var(--amber); background: var(--amber-bg); }
+  .p-green { color: var(--forest); background: var(--green-bg); }
+
+  .btn-light {
+    background: #FFFFFF;
+    color: var(--forest);
+    border-color: #FFFFFF;
+  }
+
+  .btn-light:hover {
+    background: #E8F0EB;
+    border-color: #E8F0EB;
+  }
+
+  /* Station Explorer */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .filter-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .filter-btn:hover { background: var(--bg); }
+
+  .filter-btn[aria-pressed="true"] {
+    background: var(--forest);
+    color: #FFFFFF;
+    border-color: var(--forest);
+  }
+
+  .explorer-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .station-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .station-btn {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+  }
+
+  .station-btn:hover { border-color: var(--forest-2); }
+
+  .station-btn[aria-pressed="true"] {
+    border-color: var(--forest);
+    border-left: 4px solid var(--forest);
+    background: #F9FBF9;
+  }
+
+  .stn-btn-id { font-weight: 700; font-size: 14px; }
+  .stn-btn-name { display: block; font-size: 12px; color: var(--muted); }
+
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+
+  .detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .detail-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .incident-item {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+
+  .incident-toggle {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+
+  .incident-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .incident-body {
+    padding: 0 14px 12px 14px;
+    font-size: 13.5px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .incident-body p { margin: 8px 0 0 0; }
+
+  .mono {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 12px;
+  }
+
+  /* Timeline */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+    align-items: start;
+    margin-top: 18px;
+  }
+
+  .timeline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+
+  .timeline-inspector {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    position: sticky;
+    top: 72px;
+  }
+
+  .tl-item { cursor: pointer; }
+  .tl-item:hover { opacity: 0.85; }
+  .tl-item.selected { stroke: var(--ink); stroke-width: 1.6; }
+
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-bar { width: 14px; height: 7px; border-radius: 2px; display: inline-block; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Evidence */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .chart-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0 8px 0;
+  }
+
+  .series-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .series-btn[aria-pressed="false"] {
+    opacity: 0.48;
+    background: var(--surface);
+  }
+
+  .swatch-line {
+    width: 14px;
+    height: 3px;
+    display: inline-block;
+  }
+
+  .readout-bar {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .stat-mini {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 10px;
+  }
+
+  .stat-mini strong {
+    display: block;
+    font-size: 17px;
+    color: var(--forest);
+    line-height: 1.15;
+  }
+
+  .stat-mini span {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Field Operations & Guidance */
+  .ops-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .stage-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .stage-time {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--forest);
+  }
+
+  .stage-name {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+
+  .check-label input {
+    margin-top: 3px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--forest);
+    flex-shrink: 0;
+  }
+
+  .guidance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin: 10px 0 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+  }
+
+  svg { display: block; width: 100%; height: auto; }
+
+  /* Print-only Briefing Container */
+  .print-only { display: none; }
+
+  @media (max-width: 960px) {
+    .summary-strip { grid-template-columns: repeat(2, 1fr); }
+    .decision-grid, .explorer-grid, .timeline-grid, .evidence-grid, .ops-grid, .guidance-grid {
+      grid-template-columns: 1fr;
+    }
+    .timeline-inspector { position: static; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-inner { padding: 10px 14px; }
+    .container { padding: 18px 14px 40px 14px; }
+    .stage-row { grid-template-columns: 1fr; gap: 4px; }
+    .stat-row { grid-template-columns: 1fr; }
+  }
+
+  /* ==================== DEDICATED 2-PAGE A4 PRINT PRESENTATION ==================== */
+  @page {
+    size: A4 portrait;
+    margin: 10mm 11mm;
+  }
+
+  @media print {
+    html, body {
+      background: #FFFFFF;
+      font-size: 9.2pt;
+      line-height: 1.38;
+    }
+
+    .screen-only, .sticky-nav {
+      display: none !important;
+    }
+
+    .print-only {
+      display: block !important;
+    }
+
+    .p-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--forest);
+      padding-bottom: 6px;
+      margin-bottom: 9px;
+    }
+
+    .p-brand {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .p-h1 {
+      margin: 2px 0 0 0;
+      font-size: 17pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .p-decisions {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .p-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    .p-box-dark {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .p-h2 {
+      font-size: 8.2pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+      margin: 10px 0 6px 0;
+    }
+
+    .p-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.7pt;
+      margin-bottom: 8px;
+    }
+
+    .p-table th {
+      text-align: left;
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1.5px solid var(--forest);
+      padding: 3.5px 4px;
+    }
+
+    .p-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 3.5px 4px;
+      vertical-align: top;
+    }
+
+    .p-page-break {
+      page-break-before: always;
+    }
+
+    .p-ev-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .p-visit-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .p-stage {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 8pt;
+    }
+
+    .p-stage:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== STICKY NAVIGATION (SCREEN) ==================== -->
+  <nav class="sticky-nav" aria-label="Report sections">
+    <div class="nav-inner">
+      <a class="brand-lockup" href="#overview">
+        <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true">
+          <path d="M2 21 L11 7 L18 15 L25 3 L34 21 Z" fill="none" stroke="#193E30" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M8 21 L15 12 L21 17 L28 9 L34 21" fill="none" stroke="#396E98" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">RIDGELINE</div>
+          <div class="brand-sub">Environmental Intelligence</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link active" href="#overview" data-section="overview">Overview</a>
+        <a class="nav-link" href="#stations" data-section="stations">Stations</a>
+        <a class="nav-link" href="#evidence" data-section="evidence">Evidence</a>
+        <a class="nav-link" href="#field-visit" data-section="field-visit">Field visit</a>
+        <button type="button" class="btn" id="printBtn">Print report</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== INTERACTIVE SCREEN EXPERIENCE ==================== -->
+  <main class="container screen-only">
+
+    <!-- 1. NETWORK OVERVIEW -->
+    <section id="overview" aria-labelledby="overview-h1">
+      <div class="section-head">
+        <div>
+          <h1 id="overview-h1">Your weather network, at a glance.</h1>
+          <p class="lead">1 March &ndash; 11 April 2025 &middot; What to trust, what to fix, and where to send help.</p>
+        </div>
+      </div>
+
+      <div class="summary-strip" aria-label="Verified network counts">
+        <div class="metric-box"><div class="metric-val">8</div><div class="metric-lbl">Stations reviewed</div></div>
+        <div class="metric-box"><div class="metric-val">42</div><div class="metric-lbl">Observation days</div></div>
+        <div class="metric-box"><div class="metric-val">16</div><div class="metric-lbl">Findings identified</div></div>
+        <div class="metric-box"><div class="metric-val">4</div><div class="metric-lbl">Corrections required</div></div>
+      </div>
+
+      <div class="decision-grid">
+        <div class="panel">
+          <div class="eyebrow">Can we use the data? &middot; Spring climate summary</div>
+          <div class="panel-title">Yes &mdash; usable with targeted corrections and exclusions</div>
+          <div class="pill-row">
+            <span class="pill p-blue">4 corrections</span>
+            <span class="pill p-red">9 exclusions</span>
+            <span class="pill p-amber">3 retained findings</span>
+          </div>
+          <p>
+            Most measurements across the eight community stations are reliable.
+            Four systematic issues can be adjusted in the dataset before calculating spring averages, while nine unrecoverable sensor faults or outages must be left out.
+            Three unusual findings were verified as real rainfall or non-weather metadata notes and kept.
+          </p>
+        </div>
+
+        <div class="panel panel-priority">
+          <div class="eyebrow">Where should the technician go? &middot; Priority field visit</div>
+          <div class="panel-title">S06 South Hills Fire Station</div>
+          <p>
+            Since 24 March, the station&rsquo;s logger clock has been running six hours behind UTC.
+            Because every sensor shares the same logger clock, all seven measurement channels carry the wrong timestamp until the clock is reset.
+          </p>
+          <button type="button" class="btn btn-light" id="inspectS06Btn">Inspect station S06</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE STATION EXPLORER & TIMELINE -->
+    <section id="stations" aria-labelledby="stations-h2">
+      <div class="section-head">
+        <div>
+          <h2 id="stations-h2">Station Explorer &amp; Incident Timeline</h2>
+          <p class="lead">Select a station or timeline bar to inspect exact UTC boundaries, evidence, and actions from <span class="mono">flags.csv</span>.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter stations by finding type">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All stations (8)</button>
+        <button type="button" class="filter-btn" data-filter="correct" aria-pressed="false">Corrections required (4)</button>
+        <button type="button" class="filter-btn" data-filter="exclude" aria-pressed="false">Exclusions required (4)</button>
+        <button type="button" class="filter-btn" data-filter="clean" aria-pressed="false">No significant faults (1)</button>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="station-list" id="stationList" role="list" aria-label="Weather stations"></div>
+        <div class="detail-panel" id="stationDetail" aria-live="polite"></div>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <h3>Observation Timeline (1 Mar &ndash; 11 Apr 2025)</h3>
+          <p style="margin:0 0 10px 0; font-size:13px; color:var(--muted);">
+            Channel-specific problems are separated from station-wide issues. Select any coloured bar or marker to inspect its exact details.
+          </p>
+          <svg id="interactiveTimelineSvg" viewBox="0 0 640 220" role="img" aria-label="Interactive observation timeline across all eight stations">
+            <!-- Rendered cleanly by JS from verified flags data -->
+          </svg>
+          <div class="legend">
+            <span class="legend-item"><span class="leg-bar" style="background:#EAECE6;"></span> Healthy period</span>
+            <span class="legend-item"><span class="leg-bar" style="background:#193E30;"></span> Station-wide clock fix (Priority)</span>
+            <span class="legend-item"><span class="leg-bar" style="background:#396E98;"></span> Correction</span>
+            <span class="legend-item"><span class="leg-bar" style="background:#B35A49;"></span> Exclusion</span>
+            <span class="legend-item"><span class="leg-dot" style="background:#B35A49;"></span> Point spike (&diamondf;)</span>
+            <span class="legend-item"><span class="leg-dot" style="background:#99691F;"></span> Retained / metadata (&bull;)</span>
+          </div>
+        </div>
+
+        <aside class="timeline-inspector" id="timelineInspector" aria-live="polite">
+          <div class="eyebrow">Selected incident</div>
+          <h3>Click or press Enter on any timeline marker</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            Every marker represents a verified row in <span class="mono">flags.csv</span>. For S06, timestamps from 24 Mar 10:10 onward reflect the logged (6 h behind UTC) file segment.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. DIAGNOSTIC EVIDENCE -->
+    <section id="evidence" aria-labelledby="evidence-h2">
+      <div class="section-head">
+        <div>
+          <h2 id="evidence-h2">Diagnostic Evidence</h2>
+          <p class="lead">Actual station measurements verifying the two largest network corrections.</p>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <!-- Featured S06 Panel -->
+        <div class="panel">
+          <div class="eyebrow">Featured finding &middot; S06 South Hills Fire Station</div>
+          <h3 style="font-size:18px; margin-bottom:6px;">The weather was right. The clock was wrong.</h3>
+          <p>
+            After a battery replacement on 24 March, S06&rsquo;s logger clock jumped back six hours to local Mountain Daylight Time instead of UTC.
+            The sunlight sensor itself kept working properly &mdash; shifting the affected segment forward by 6 hours realigns midday sun with 19:00 UTC.
+          </p>
+
+          <div class="stat-row" aria-label="S06 solar consistency check counts">
+            <div class="stat-mini"><strong>651</strong><span>Nighttime GHI &gt;20 W/m&sup2; before shift</span></div>
+            <div class="stat-mini"><strong>1</strong><span>After +6 h correction</span></div>
+            <div class="stat-mini"><strong>0</strong><span>Timestamp collisions</span></div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:-4px;">
+            These counts measure the nighttime-sunlight consistency check on affected observations, not overall model accuracy.
+          </p>
+
+          <div class="chart-controls" role="group" aria-label="Toggle sunlight chart series">
+            <button type="button" class="series-btn" data-series="logged" aria-pressed="true">
+              <span class="swatch-line" style="background:#B35A49;"></span> S06 original logged
+            </button>
+            <button type="button" class="series-btn" data-series="corrected" aria-pressed="true">
+              <span class="swatch-line" style="background:#396E98;"></span> S06 corrected (+6 h)
+            </button>
+            <button type="button" class="series-btn" data-series="s03" aria-pressed="true">
+              <span class="swatch-line" style="border-top:2.5px dashed #193E30;"></span> S03 reference (true UTC)
+            </button>
+          </div>
+
+          <svg id="s06ChartSvg" viewBox="0 0 430 164" role="img" aria-label="Hourly mean sunlight from 25 March to 11 April comparing S06 logged, S06 corrected, and S03 reference">
+            <g stroke="#EAECE6" stroke-width="0.9">
+              <line x1="48" y1="20" x2="412" y2="20"/>
+              <line x1="48" y1="47" x2="412" y2="47"/>
+              <line x1="48" y1="74" x2="412" y2="74"/>
+              <line x1="48" y1="101" x2="412" y2="101"/>
+            </g>
+            <line x1="48" y1="128" x2="412" y2="128" stroke="#172C22" stroke-width="1"/>
+            <line x1="48" y1="20" x2="48" y2="128" stroke="#172C22" stroke-width="1"/>
+
+            <g font-family="system-ui, sans-serif" font-size="8.5" fill="#68796E" text-anchor="end">
+              <text x="43" y="23">850</text>
+              <text x="43" y="50">640</text>
+              <text x="43" y="77">425</text>
+              <text x="43" y="104">210</text>
+              <text x="43" y="131">0 W/m&sup2;</text>
+            </g>
+
+            <polyline id="series-s03" fill="none" stroke="#193E30" stroke-width="2" stroke-dasharray="5,3"
+              points="48.0,114.2 63.8,125.5 79.7,127.9 95.5,128.0 111.3,128.0 127.1,128.0 143.0,128.0 158.8,128.0 174.6,128.0 190.4,128.0 206.3,128.0 222.1,128.0 237.9,126.9 253.7,118.5 269.6,101.2 285.4,80.0 301.2,60.5 317.0,45.5 332.9,35.3 348.7,37.9 364.5,46.3 380.3,57.2 396.2,73.8 412.0,93.6"/>
+
+            <polyline id="series-corrected" fill="none" stroke="#396E98" stroke-width="2.2"
+              points="48.0,113.4 63.8,125.5 79.7,127.9 95.5,128.0 111.3,128.0 127.1,128.0 143.0,128.0 158.8,128.0 174.6,128.0 190.4,128.0 206.3,128.0 222.1,128.0 237.9,126.8 253.7,116.6 269.6,96.3 285.4,73.7 301.2,54.7 317.0,40.2 332.9,33.4 348.7,32.6 364.5,40.0 380.3,52.7 396.2,69.9 412.0,90.2"/>
+
+            <polyline id="series-logged" fill="none" stroke="#B35A49" stroke-width="2.2"
+              points="48.0,128.0 63.8,128.0 79.7,128.0 95.5,128.0 111.3,128.0 127.1,128.0 143.0,126.7 158.8,116.6 174.6,96.3 190.4,73.7 206.3,54.7 222.1,40.1 237.9,33.3 253.7,32.7 269.6,40.0 285.4,52.8 301.2,69.9 317.0,90.2 332.9,113.4 348.7,125.5 364.5,127.9 380.3,128.0 396.2,128.0 412.0,128.0"/>
+
+            <line x1="254" y1="18" x2="345" y2="18" stroke="#396E98" stroke-width="1.4"/>
+            <polygon points="347,18 340,14.5 340,21.5" fill="#396E98"/>
+            <text x="300" y="12" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#396E98" text-anchor="middle">+6 hours (+360 min)</text>
+
+            <g id="s06PointsLayer"></g>
+
+            <g font-family="system-ui, sans-serif" font-size="8" fill="#68796E" text-anchor="middle">
+              <text x="48" y="142">00h</text>
+              <text x="143" y="142">06h</text>
+              <text x="238" y="142">12h</text>
+              <text x="333" y="142">18h</text>
+              <text x="410" y="142">23h UTC</text>
+              <text x="230" y="157" font-size="7.8">Hour of day (UTC) &mdash; 25 Mar to 11 Apr mean</text>
+            </g>
+          </svg>
+          <div class="readout-bar" id="s06Readout" aria-live="polite">
+            Click or focus any hour dot on the chart to inspect exact irradiance values (W/m&sup2;).
+          </div>
+        </div>
+
+        <!-- Secondary S02 Pressure Panel -->
+        <div class="panel">
+          <div class="eyebrow">Secondary finding &middot; S02 North Mesa School</div>
+          <h3 style="font-size:17px; margin-bottom:6px;">Pressure step after board swap</h3>
+          <p>
+            When a spare pressure board was installed on 21 March without a calibration kit, readings stepped up by +6.70 hPa relative to all five neighbouring stations.
+            Subtracting 6.70 hPa from 21 March 18:00 UTC onward restores historical relative consistency with the pre-swap baseline; it does not prove absolute barometric calibration.
+          </p>
+
+          <svg viewBox="0 0 360 164" role="img" aria-label="12-hour median S02 minus S03 pressure difference showing step change on 21 March">
+            <g stroke="#EAECE6" stroke-width="0.9">
+              <line x1="44" y1="20" x2="346" y2="20"/>
+              <line x1="44" y1="45" x2="346" y2="45"/>
+              <line x1="44" y1="70" x2="346" y2="70"/>
+              <line x1="44" y1="95" x2="346" y2="95"/>
+            </g>
+            <line x1="44" y1="128" x2="346" y2="128" stroke="#172C22" stroke-width="1"/>
+            <line x1="44" y1="20" x2="44" y2="128" stroke="#172C22" stroke-width="1"/>
+
+            <g font-family="system-ui, sans-serif" font-size="8.5" fill="#68796E" text-anchor="end">
+              <text x="39" y="23">0</text>
+              <text x="39" y="48">&minus;3</text>
+              <text x="39" y="73">&minus;6</text>
+              <text x="39" y="98">&minus;9</text>
+              <text x="39" y="131">&minus;13 hPa</text>
+            </g>
+
+            <line x1="194.8" y1="20" x2="194.8" y2="128" stroke="#B35A49" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <text x="199" y="29" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#B35A49">21 Mar 18:00 step</text>
+
+            <line x1="44" y1="102" x2="194.8" y2="102" stroke="#193E30" stroke-width="1.1" stroke-dasharray="3,2"/>
+            <line x1="194.8" y1="48" x2="346" y2="48" stroke="#396E98" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+            <polyline fill="none" stroke="#172C22" stroke-width="1.7"
+              points="44.0,106.0 47.6,98.4 51.3,106.0 54.9,97.5 58.6,100.9 62.2,96.7 65.8,103.9 69.5,102.2 73.1,103.5 76.8,105.2 80.4,100.9 84.0,99.2 87.7,106.8 91.3,103.5 95.0,118.7 98.6,114.5 102.2,114.0 105.9,112.3 109.5,97.1 113.2,95.0 116.8,96.7 120.4,96.7 124.1,96.7 127.7,97.5 131.4,93.7 135.0,97.5 138.6,104.7 142.3,96.7 145.9,106.0 149.6,102.2 153.2,102.6 156.8,103.5 160.5,106.0 164.1,93.3 167.8,103.9 171.4,96.7 175.0,105.2 178.7,102.6 182.3,105.2 186.0,102.2 189.6,106.0 193.2,45.1 196.9,51.0 200.5,43.4 204.2,45.5 207.8,47.6 211.4,48.5 215.1,43.8 218.7,40.0 222.4,43.4 226.0,55.2 229.6,42.5 233.3,50.6 236.9,39.2 240.6,37.5 244.2,39.6 247.8,45.9 251.5,45.9 255.1,49.3 258.8,45.9 262.4,52.7 266.0,46.8 269.7,53.5 273.3,43.4 277.0,48.5 280.6,45.1 284.2,52.7 287.9,48.5 291.5,48.5 295.2,48.5 298.8,50.2 302.4,48.5 306.1,59.9 309.7,45.9 313.4,49.3 317.0,42.1 320.6,46.8 324.3,36.6 327.9,49.3 331.6,39.2 335.2,51.0 338.8,43.4 342.5,56.1 346.0,38.3"/>
+
+            <text x="115" y="117" font-family="system-ui, sans-serif" font-size="7.8" fill="#193E30" text-anchor="middle">Before: &minus;9.9 hPa</text>
+            <text x="275" y="61" font-family="system-ui, sans-serif" font-size="7.8" fill="#396E98" text-anchor="middle">After: &minus;3.4 hPa</text>
+
+            <g font-family="system-ui, sans-serif" font-size="8" fill="#68796E" text-anchor="middle">
+              <text x="48" y="142">Mar 1</text>
+              <text x="195" y="142">Mar 21</text>
+              <text x="339" y="142">Apr 11</text>
+              <text x="195" y="157" font-size="7.8">12-hour median S02 &minus; S03 pressure difference</text>
+            </g>
+          </svg>
+          <div class="readout-bar">
+            <strong>Adjustment:</strong> Add <strong>&minus;6.70 hPa</strong> from 21 Mar 18:00 UTC onward (peer range +6.50 to +6.95 hPa).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FIELD OPERATIONS & PUBLICATION GUIDANCE -->
+    <section id="field-visit" aria-labelledby="visit-h2">
+      <div class="section-head">
+        <div>
+          <h2 id="visit-h2">Field Operations &amp; Publication Guidance</h2>
+          <p class="lead">60-minute technician visit plan for S06 and pre-publication checklist for the spring summary.</p>
+        </div>
+      </div>
+
+      <div class="ops-grid">
+        <div>
+          <div class="stage-list" aria-label="60-minute S06 maintenance sequence">
+            <div class="stage-row">
+              <div class="stage-time">0&ndash;10 minutes<span class="stage-name">Inspect</span></div>
+              <label class="check-label">
+                <input type="checkbox">
+                <span>Compare the logger display clock against your phone&rsquo;s UTC time to confirm whether it is set to local MDT (6 hours behind UTC). Inspect power connections and enclosure seals for moisture.</span>
+              </label>
+            </div>
+            <div class="stage-row">
+              <div class="stage-time">10&ndash;25 minutes<span class="stage-name">Fix</span></div>
+              <label class="check-label">
+                <input type="checkbox">
+                <span>Set the logger clock and timezone setting explicitly to <strong>UTC (00:00)</strong>. If a GPS time-sync option exists in the menu, confirm it is enabled; note any clock reset anomalies if power is cycled.</span>
+              </label>
+            </div>
+            <div class="stage-row">
+              <div class="stage-time">25&ndash;45 minutes<span class="stage-name">Verify</span></div>
+              <label class="check-label">
+                <input type="checkbox">
+                <span>Wait for a new 10-minute record on the logger screen and confirm its timestamp matches UTC. Because GPS NMEA lines are logged hourly, one may not arrive during this window &mdash; confirm on the next upload.</span>
+              </label>
+            </div>
+            <div class="stage-row">
+              <div class="stage-time">45&ndash;60 minutes<span class="stage-name">Prevent recurrence</span></div>
+              <label class="check-label">
+                <input type="checkbox">
+                <span>Place a weatherproof label inside the door: <em>&ldquo;SET LOGGER CLOCK TO UTC ONLY (NOT LOCAL TIME)&rdquo;</em> and record the exact UTC time of the adjustment in the shared logbook.</span>
+              </label>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:8px 0 0 0;">
+            Checkboxes are for your field notes only; confirming the repair requires checking the next uploaded data against UTC and solar noon.
+          </p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="panel">
+            <h3>Tools &amp; follow-up</h3>
+            <p><strong>Bring:</strong> Phone set to UTC, logger manual or field cable if needed for clock menus, multimeter, and permanent label tape.</p>
+            <p style="margin-bottom:0;"><strong>After the visit:</strong> Check the next day&rsquo;s upload to confirm peak sunlight aligns near 19:00 UTC and no duplicate timestamps appear.</p>
+          </div>
+          <div class="panel">
+            <h3>Why S07 is second priority</h3>
+            <p style="margin-bottom:0;">
+              S07&rsquo;s replacement anemometer affects only wind speed. Its estimated <strong>&times;3.71</strong> scaling factor ranges from <strong>3.51&times; to 3.93&times;</strong> across five peers and remains an estimate without independent hardware calibration.
+              S06 comes first because its clock error affects all seven channels continuously.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="border-left: 4px solid var(--forest);">
+        <h3>Spring Climate Summary &mdash; Publication Checklist</h3>
+        <ul class="guidance-grid">
+          <li><strong>Apply verified corrections:</strong> Shift S06 timestamps (+6 h) on the original file-order segment after the 24 Mar reset; add &minus;6.70 hPa to S02 pressure (21 Mar 18:00+); apply the estimated &times;3.71 factor to S07 wind (26 Mar 18:20+).</li>
+          <li><strong>Exclude invalid measurements only:</strong> Drop S03 temperature spikes/flatline, S05 humidity saturation (7&ndash;11 Mar), S04 blocked rain (29 Mar&ndash;2 Apr), and S04 temperatures from 19 Mar 16:00+ per the exclusion policy (noting nighttime temperatures remain unbiased).</li>
+          <li><strong>Distinguish missing vs. invalid data:</strong> Report S08&rsquo;s 16&ndash;18 Mar 35.7-hour communication gap as missing observations rather than sensor error.</li>
+          <li><strong>Handle duplicates cleanly:</strong> Remove S08&rsquo;s 144 trailing duplicate rows from 5 April while retaining one valid original copy of 5 April.</li>
+          <li><strong>Retain verified unusual weather:</strong> Keep S06 (14 Mar) and S08 (29&ndash;30 Mar) steady light rain episodes corroborated by peers.</li>
+          <li><strong>Disclose metadata &amp; coverage limits:</strong> Note S04&rsquo;s missing late-March rainfall, S07&rsquo;s uncalibrated wind estimate, and schedule a site coordinate check for S05 (20.5 km GPS mismatch).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DEDICATED 2-PAGE A4 PRINT BRIEFING ==================== -->
+  <div class="print-only">
+    <!-- PRINT PAGE 1 -->
+    <div class="p-header">
+      <div>
+        <div class="p-brand">RIDGELINE &middot; Environmental Intelligence</div>
+        <div class="p-h1">Network Health &amp; Field Decision Briefing</div>
+      </div>
+      <div style="text-align:right; font-size:8pt; color:var(--muted);">
+        <strong>1 Mar &ndash; 11 Apr 2025</strong> (42 days, 8 stations)<br>
+        16 findings: 4 corrections, 9 exclusions, 3 retained
+      </div>
+    </div>
+
+    <div class="p-decisions">
+      <div class="p-box">
+        <div class="eyebrow">Publication Decision &middot; Spring Climate Summary</div>
+        <strong style="font-size:10.5pt;">Usable with targeted corrections and exclusions</strong>
+        <p style="margin:4px 0 0 0; font-size:8.4pt;">
+          Most observations across all eight community stations are reliable. Apply the 4 corrections (S06 clock +6 h, S02 pressure &minus;6.70 hPa, S07 wind &times;3.71 est., S08 remove 144 duplicate rows) and exclude the 9 unrecoverable intervals (S03 temp, S04 temp/rain, S05 RH, S08 outage). Retain the 3 verified findings.
+        </p>
+      </div>
+      <div class="p-box p-box-dark">
+        <div class="eyebrow" style="color:#B9CEC2;">Priority Field Visit (60 Minutes Next Week)</div>
+        <strong style="font-size:10.5pt;">S06 &mdash; South Hills Fire Station</strong>
+        <p style="margin:4px 0 0 0; font-size:8.4pt; color:#E8F0EB;">
+          Logger clock has been 6 hours behind UTC since 24 March, mis-timestamping all seven weather channels. Resetting the clock to UTC affects every channel and beats S07&rsquo;s single-channel wind issue.
+        </p>
+      </div>
+    </div>
+
+    <div class="p-h2">Station Usability Overview (All 8 Stations)</div>
+    <table class="p-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">Station</th>
+          <th style="width:22%;">Main Problem</th>
+          <th style="width:18%;">Action</th>
+          <th style="width:42%;">Affected Measurement / Period (UTC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>S01</strong> Saddle Ridge Hut</td><td>No significant faults detected</td><td>Use as recorded</td><td>All 7 channels usable (42 days).</td></tr>
+        <tr><td><strong>S02</strong> North Mesa School</td><td>Pressure +6.70 hPa step</td><td>Correct before use</td><td>Pressure: add &minus;6.70 hPa from 21 Mar 18:00 onward; other channels usable.</td></tr>
+        <tr><td><strong>S03</strong> Valley Library</td><td>Temp flatline &amp; 4 spikes</td><td>Use unaffected</td><td>Exclude temp 18&ndash;21 Mar (80.2 h) + 4 spikes (&minus;40/+85&deg;C); other channels usable.</td></tr>
+        <tr><td><strong>S04</strong> Foothills Garden</td><td>Day heat bias; rain block</td><td>Use unaffected</td><td>Exclude temp 19 Mar 16:00+ (nights unbiased); exclude rain 29 Mar 02:50&ndash;2 Apr 16:30.</td></tr>
+        <tr><td><strong>S05</strong> Eastside Rec Centre</td><td>RH &gt;100%; GPS mismatch</td><td>Use unaffected</td><td>Exclude RH 7&ndash;11 Mar. Weather data usable; verify 20.5 km GPS mismatch later.</td></tr>
+        <tr><td><strong>S06</strong> South Hills Fire Stn</td><td>Clock 6 h behind UTC</td><td>Correct before use</td><td>All channels: add +6 h to 24 Mar 10:10+ file segment. 14 Mar rain kept.</td></tr>
+        <tr><td><strong>S07</strong> Riverbend Farm</td><td>Anemometer reads low</td><td>Estimated correction</td><td>Wind: &times;3.71 from 26 Mar 18:20+ (3.51&times;&ndash;3.93&times; peer range; uncalibrated).</td></tr>
+        <tr><td><strong>S08</strong> Plains Grange Hall</td><td>35.7 h gap; 5 Apr replay</td><td>Correct / Exclude</td><td>Exclude 16&ndash;18 Mar outage; drop 144 duplicate rows of 5 Apr (keep original).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="p-h2">Incident Timeline (1 Mar &ndash; 11 Apr 2025, Channel-Specific)</div>
+    <div style="border:1px solid var(--border); border-radius:4px; padding:6px 8px;">
+      <svg viewBox="0 0 640 212" role="img" aria-label="Printed timeline of incidents across all eight stations">
+        <g font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#68796E" text-anchor="middle">
+          <text x="148" y="10">1 Mar</text><text x="208" y="10">8 Mar</text><text x="269" y="10">15 Mar</text>
+          <text x="330" y="10">22 Mar</text><text x="391" y="10">29 Mar</text><text x="452" y="10">5 Apr</text>
+        </g>
+        <g stroke="#DDE4DA" stroke-width="0.7">
+          <line x1="120" y1="14" x2="120" y2="206"/><line x1="180.8" y1="14" x2="180.8" y2="206"/>
+          <line x1="241.7" y1="14" x2="241.7" y2="206"/><line x1="302.5" y1="14" x2="302.5" y2="206"/>
+          <line x1="363.3" y1="14" x2="363.3" y2="206"/><line x1="424.2" y1="14" x2="424.2" y2="206"/>
+          <line x1="485" y1="14" x2="485" y2="206"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="7.8" fill="#172C22">
+          <text x="2" y="29" font-weight="700">S01 Saddle Ridge</text><rect x="120" y="21" width="365" height="8" rx="1.5" fill="#EAECE6"/><text x="494" y="28" fill="#68796E">No significant faults</text>
+          <text x="2" y="50" font-weight="700">S02 North Mesa</text><rect x="120" y="42" width="365" height="8" rx="1.5" fill="#EAECE6"/><rect x="300.3" y="42" width="184.7" height="8" rx="1.5" fill="#396E98"/><text x="494" y="49">[Pressure] &minus;6.70 hPa (21 Mar+)</text>
+          <text x="2" y="71" font-weight="700">S03 Valley Library</text><rect x="120" y="63" width="365" height="8" rx="1.5" fill="#EAECE6"/><rect x="269.9" y="63" width="29" height="8" rx="1.5" fill="#B35A49"/><polygon points="160,61.5 163.5,67 160,72.5 156.5,67" fill="#B35A49"/><polygon points="216.9,61.5 220.4,67 216.9,72.5 213.4,67" fill="#B35A49"/><polygon points="406.1,61.5 409.6,67 406.1,72.5 402.6,67" fill="#B35A49"/><polygon points="453.8,61.5 457.3,67 453.8,72.5 450.3,67" fill="#B35A49"/><text x="494" y="70">[Temp] 80.2 h flatline &amp; 4 spikes</text>
+          <text x="2" y="95" font-weight="700">S04 Foothills Gdn</text><rect x="120" y="84" width="365" height="5.5" rx="1" fill="#EAECE6"/><rect x="282.2" y="84" width="202.8" height="5.5" rx="1" fill="#B35A49"/><rect x="120" y="92" width="365" height="5.5" rx="1" fill="#EAECE6"/><rect x="364.4" y="92" width="39.7" height="5.5" rx="1" fill="#B35A49"/><text x="494" y="94">[Temp] Day bias; [Rain] Blocked</text>
+          <text x="2" y="120" font-weight="700">S05 Eastside Rec</text><rect x="120" y="112" width="365" height="8" rx="1.5" fill="#EAECE6"/><rect x="176.5" y="112" width="30.4" height="8" rx="1.5" fill="#B35A49"/><circle cx="126" cy="116" r="3" fill="#99691F"/><text x="494" y="119">[RH] &gt;100%; [Meta] GPS mismatch</text>
+          <text x="2" y="142" font-weight="700">S06 South Hills</text><rect x="120" y="134" width="365" height="8" rx="1.5" fill="#EAECE6"/><circle cx="237.6" cy="138" r="3.2" fill="#99691F"/><rect x="323.6" y="134" width="159.2" height="8" rx="1.5" fill="#193E30"/><text x="494" y="141">[All] Clock &minus;6 h (24 Mar 10:10+)</text>
+          <text x="2" y="164" font-weight="700">S07 Riverbend</text><rect x="120" y="156" width="365" height="8" rx="1.5" fill="#EAECE6"/><rect x="343.9" y="156" width="141.1" height="8" rx="1.5" fill="#396E98"/><text x="494" y="163">[Wind] &times;3.71 est. (26 Mar+)</text>
+          <text x="2" y="186" font-weight="700">S08 Plains Grange</text><rect x="120" y="178" width="365" height="8" rx="1.5" fill="#EAECE6"/><rect x="255.4" y="178" width="12.9" height="8" rx="1.5" fill="#B35A49"/><circle cx="371.7" cy="182" r="3.2" fill="#99691F"/><rect x="424.2" y="178" width="8.6" height="8" rx="1.5" fill="#396E98"/><text x="494" y="185">[All] Outage &amp; 5 Apr dup; [Rain] kept</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PRINT PAGE 2 -->
+    <div class="p-page-break"></div>
+    <div class="p-header">
+      <div>
+        <div class="p-brand">RIDGELINE &middot; Evidence &amp; Field Operations</div>
+        <div class="p-h1">Understanding the Problems &amp; Visit Plan</div>
+      </div>
+      <div style="text-align:right; font-size:8pt; color:var(--muted);">Page 2 of 2</div>
+    </div>
+
+    <div class="p-ev-grid">
+      <div class="p-box">
+        <strong style="font-size:9.2pt;">1. S06: The weather was right. The clock was wrong.</strong>
+        <svg viewBox="0 0 430 154" role="img" aria-label="S06 logged vs corrected vs S03 reference sunlight">
+          <g stroke="#EAECE6" stroke-width="0.8"><line x1="48" y1="20" x2="412" y2="20"/><line x1="48" y1="47" x2="412" y2="47"/><line x1="48" y1="74" x2="412" y2="74"/><line x1="48" y1="101" x2="412" y2="101"/></g>
+          <line x1="48" y1="128" x2="412" y2="128" stroke="#172C22" stroke-width="1"/><line x1="48" y1="20" x2="48" y2="128" stroke="#172C22" stroke-width="1"/>
+          <g font-family="system-ui, sans-serif" font-size="8" fill="#68796E" text-anchor="end"><text x="43" y="23">850</text><text x="43" y="50">640</text><text x="43" y="77">425</text><text x="43" y="104">210</text><text x="43" y="131">0 W/m&sup2;</text></g>
+          <polyline fill="none" stroke="#193E30" stroke-width="1.8" stroke-dasharray="5,3" points="48.0,114.2 63.8,125.5 79.7,127.9 95.5,128.0 111.3,128.0 127.1,128.0 143.0,128.0 158.8,128.0 174.6,128.0 190.4,128.0 206.3,128.0 222.1,128.0 237.9,126.9 253.7,118.5 269.6,101.2 285.4,80.0 301.2,60.5 317.0,45.5 332.9,35.3 348.7,37.9 364.5,46.3 380.3,57.2 396.2,73.8 412.0,93.6"/>
+          <polyline fill="none" stroke="#396E98" stroke-width="2" points="48.0,113.4 63.8,125.5 79.7,127.9 95.5,128.0 111.3,128.0 127.1,128.0 143.0,128.0 158.8,128.0 174.6,128.0 190.4,128.0 206.3,128.0 222.1,128.0 237.9,126.8 253.7,116.6 269.6,96.3 285.4,73.7 301.2,54.7 317.0,40.2 332.9,33.4 348.7,32.6 364.5,40.0 380.3,52.7 396.2,69.9 412.0,90.2"/>
+          <polyline fill="none" stroke="#B35A49" stroke-width="2" points="48.0,128.0 63.8,128.0 79.7,128.0 95.5,128.0 111.3,128.0 127.1,128.0 143.0,126.7 158.8,116.6 174.6,96.3 190.4,73.7 206.3,54.7 222.1,40.1 237.9,33.3 253.7,32.7 269.6,40.0 285.4,52.8 301.2,69.9 317.0,90.2 332.9,113.4 348.7,125.5 364.5,127.9 380.3,128.0 396.2,128.0 412.0,128.0"/>
+          <text x="56" y="28" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#B35A49">&mdash; S06 logged</text>
+          <text x="56" y="39" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#396E98">&mdash; S06 corrected (+6 h)</text>
+          <text x="56" y="50" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#193E30">-- S03 reference UTC</text>
+          <g font-family="system-ui, sans-serif" font-size="7.8" fill="#68796E" text-anchor="middle"><text x="48" y="142">00h</text><text x="143" y="142">06h</text><text x="238" y="142">12h</text><text x="333" y="142">18h</text><text x="410" y="142">23h UTC</text></g>
+        </svg>
+        <p style="margin:3px 0 0 0; font-size:7.9pt; color:var(--muted);">
+          Nighttime irradiance check (&gt;20 W/m&sup2;): <strong>651</strong> before &rarr; <strong>1</strong> after +6 h correction; <strong>0</strong> collisions.
+        </p>
+      </div>
+      <div class="p-box">
+        <strong style="font-size:9.2pt;">2. S02 Pressure Discontinuity (&minus;6.70 hPa)</strong>
+        <svg viewBox="0 0 360 154" role="img" aria-label="S02 minus S03 12-hour median pressure difference">
+          <g stroke="#EAECE6" stroke-width="0.8"><line x1="44" y1="20" x2="346" y2="20"/><line x1="44" y1="45" x2="346" y2="45"/><line x1="44" y1="70" x2="346" y2="70"/><line x1="44" y1="95" x2="346" y2="95"/></g>
+          <line x1="44" y1="128" x2="346" y2="128" stroke="#172C22" stroke-width="1"/><line x1="44" y1="20" x2="44" y2="128" stroke="#172C22" stroke-width="1"/>
+          <g font-family="system-ui, sans-serif" font-size="8" fill="#68796E" text-anchor="end"><text x="39" y="23">0</text><text x="39" y="48">&minus;3</text><text x="39" y="73">&minus;6</text><text x="39" y="98">&minus;9</text><text x="39" y="131">&minus;13 hPa</text></g>
+          <line x1="194.8" y1="20" x2="194.8" y2="128" stroke="#B35A49" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="199" y="29" font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#B35A49">21 Mar 18:00 step</text>
+          <polyline fill="none" stroke="#172C22" stroke-width="1.6" points="44.0,106.0 47.6,98.4 51.3,106.0 54.9,97.5 58.6,100.9 62.2,96.7 65.8,103.9 69.5,102.2 73.1,103.5 76.8,105.2 80.4,100.9 84.0,99.2 87.7,106.8 91.3,103.5 95.0,118.7 98.6,114.5 102.2,114.0 105.9,112.3 109.5,97.1 113.2,95.0 116.8,96.7 120.4,96.7 124.1,96.7 127.7,97.5 131.4,93.7 135.0,97.5 138.6,104.7 142.3,96.7 145.9,106.0 149.6,102.2 153.2,102.6 156.8,103.5 160.5,106.0 164.1,93.3 167.8,103.9 171.4,96.7 175.0,105.2 178.7,102.6 182.3,105.2 186.0,102.2 189.6,106.0 193.2,45.1 196.9,51.0 200.5,43.4 204.2,45.5 207.8,47.6 211.4,48.5 215.1,43.8 218.7,40.0 222.4,43.4 226.0,55.2 229.6,42.5 233.3,50.6 236.9,39.2 240.6,37.5 244.2,39.6 247.8,45.9 251.5,45.9 255.1,49.3 258.8,45.9 262.4,52.7 266.0,46.8 269.7,53.5 273.3,43.4 277.0,48.5 280.6,45.1 284.2,52.7 287.9,48.5 291.5,48.5 295.2,48.5 298.8,50.2 302.4,48.5 306.1,59.9 309.7,45.9 313.4,49.3 317.0,42.1 320.6,46.8 324.3,36.6 327.9,49.3 331.6,39.2 335.2,51.0 338.8,43.4 342.5,56.1 346.0,38.3"/>
+          <g font-family="system-ui, sans-serif" font-size="7.8" fill="#68796E" text-anchor="middle"><text x="48" y="142">Mar 1</text><text x="195" y="142">Mar 21</text><text x="339" y="142">Apr 11</text></g>
+        </svg>
+        <p style="margin:3px 0 0 0; font-size:7.9pt; color:var(--muted);">
+          Adding &minus;6.70 hPa restores historical relative consistency across 5 peers; it does not prove absolute calibration.
+        </p>
+      </div>
+    </div>
+
+    <div class="p-h2">Technician&rsquo;s 60-Minute Plan &mdash; S06 South Hills Fire Station</div>
+    <div class="p-visit-grid">
+      <div class="p-box">
+        <div class="p-stage"><strong>0&ndash;10 min (Inspect)</strong><span>Compare logger screen time against phone UTC to confirm local MDT offset; check enclosure &amp; power leads.</span></div>
+        <div class="p-stage"><strong>10&ndash;25 min (Fix)</strong><span>Set logger clock &amp; timezone explicitly to UTC (00:00). Enable GPS sync if supported; note any reset anomalies.</span></div>
+        <div class="p-stage"><strong>25&ndash;45 min (Verify)</strong><span>Confirm new 10-min record matches UTC. Hourly GPS NMEA log may not arrive in this window; check next upload.</span></div>
+        <div class="p-stage"><strong>45&ndash;60 min (Prevent)</strong><span>Label door &ldquo;SET CLOCK TO UTC ONLY&rdquo; and log the UTC reset time in the shared notebook.</span></div>
+      </div>
+      <div class="p-box">
+        <strong style="font-size:8.6pt;">Tools &amp; Priority Rationale</strong>
+        <p style="margin:4px 0 6px 0; font-size:8pt;"><strong>Bring:</strong> UTC phone, logger manual/cable if needed, multimeter, label tape. Check next upload for 19:00 UTC solar peak.</p>
+        <p style="margin:0; font-size:8pt;"><strong>Why S07 is #2:</strong> S07 affects wind only; its &times;3.71 factor (3.51&times;&ndash;3.93&times; peer range) remains an estimate without hardware calibration. S06 affects all 7 channels.</p>
+      </div>
+    </div>
+
+    <div class="p-h2">Publication Guidance &amp; Uncertainty Notes</div>
+    <div class="p-box" style="font-size:8pt;">
+      <ul style="margin:0; padding-left:16px;">
+        <li><strong>Corrections:</strong> Shift S06 (+6 h) on original file segment after 24 Mar reset; S02 pressure (&minus;6.70 hPa, 21 Mar 18:00+); S07 wind (&times;3.71 est., 26 Mar 18:20+); remove S08&rsquo;s 144 trailing duplicate rows of 5 Apr while keeping one original copy.</li>
+        <li><strong>Exclusions &amp; Retained:</strong> Drop S03 temp spikes/flatline, S05 RH (7&ndash;11 Mar), S04 blocked rain (29 Mar&ndash;2 Apr), S04 temp from 19 Mar 16:00+ (nighttime readings remain unbiased), and report S08&rsquo;s 35.7 h outage as missing. Retain S06/S08 steady rain.</li>
+        <li><strong>Disclosures:</strong> Document S04 missing late-March rain, S07 uncalibrated wind estimate, and schedule a site check for S05&rsquo;s 20.5 km GPS coordinate mismatch.</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Verified source-of-truth dataset derived directly from flags.csv & stations.csv
+  var STATIONS = [
+    {
+      id: "S01",
+      name: "Saddle Ridge Hut",
+      meta: "2,913 m elevation · 10-min logging · 6,048 observations",
+      status: "Use as recorded",
+      statusClass: "st-ok",
+      summary: "No significant faults detected across any of the seven channels during the 42-day period.",
+      limitations: "High-elevation mountain ridge station; colder temperatures and lower station pressure (~709 hPa) reflect elevation, not sensor error.",
+      incidents: []
+    },
+    {
+      id: "S02",
+      name: "North Mesa School",
+      meta: "1,623 m elevation · 10-min logging · 6,048 observations",
+      status: "Correct before use",
+      statusClass: "st-corr",
+      summary: "One recoverable pressure step after a spare sensor board swap on 21 March. All other channels are healthy.",
+      limitations: "Subtracting 6.70 hPa restores historical relative consistency with neighbouring stations; no independent absolute barometric calibration was performed on site.",
+      incidents: [
+        {
+          id: "S02-1",
+          channel: "pressure_hpa",
+          start: "2025-03-21 18:00",
+          end: "2025-04-11 23:50",
+          issue: "pressure calibration offset",
+          action: "correct",
+          badgeClass: "p-blue",
+          note: "Add -6.70 hPa to pressure_hpa from 2025-03-21 18:00 onward to restore historical relative consistency (no absolute barometric reference): +6.70 hPa step across 5 peers (range +6.50 to +6.95 hPa); corroborated by maintenance note (2025-03-21)."
+        }
+      ]
+    },
+    {
+      id: "S03",
+      name: "Valley Library",
+      meta: "1,523 m elevation · 10-min logging · 6,048 observations",
+      status: "Use unaffected readings",
+      statusClass: "st-part",
+      summary: "Temperature channel experienced four isolated error spikes and an 80.2-hour flatline at 6.5 C. All other channels are usable.",
+      limitations: "Excluded temperature periods cannot be reconstructed from the sensor itself and should be left out of averages.",
+      incidents: [
+        {
+          id: "S03-1",
+          channel: "temp_c",
+          start: "2025-03-05 14:20",
+          end: "2025-03-05 14:20",
+          issue: "sensor error spike",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "Isolated temp_c=-40.0 C deviates -35.9 C from peer median (-4.1 C) and local trend."
+        },
+        {
+          id: "S03-2",
+          channel: "temp_c",
+          start: "2025-03-12 03:40",
+          end: "2025-03-12 03:40",
+          issue: "sensor error spike",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "Physically implausible temp_c=85.0 (outside [-50.0, 60.0])."
+        },
+        {
+          id: "S03-3",
+          channel: "temp_c",
+          start: "2025-03-18 06:00",
+          end: "2025-03-21 14:00",
+          issue: "sensor flatline",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "temp_c stuck at 6.5 for 481 consecutive intervals (80.2 h); peer std=5.49."
+        },
+        {
+          id: "S03-4",
+          channel: "temp_c",
+          start: "2025-04-02 22:10",
+          end: "2025-04-02 22:10",
+          issue: "sensor error spike",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "Isolated temp_c=-40.0 C deviates -48.2 C from peer median (8.2 C) and local trend."
+        },
+        {
+          id: "S03-5",
+          channel: "temp_c",
+          start: "2025-04-08 09:50",
+          end: "2025-04-08 09:50",
+          issue: "sensor error spike",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "Physically implausible temp_c=85.0 (outside [-50.0, 60.0])."
+        }
+      ]
+    },
+    {
+      id: "S04",
+      name: "Foothills Community Garden",
+      meta: "1,763 m elevation · 10-min logging · 6,048 observations",
+      status: "Use unaffected readings",
+      statusClass: "st-part",
+      summary: "Two separate channel issues: daytime temperature heating bias from 19 March onward, and a blocked rain gauge from 29 March to 2 April.",
+      limitations: "Per the exclusion policy, temp_c from 19 Mar 16:00 onward is flagged for exclusion due to +2.15 C daytime bias under high sunlight, though nighttime (GHI=0) readings remain unbiased (-0.10 C residual shift). Late-March rainfall cannot be recovered.",
+      incidents: [
+        {
+          id: "S04-1",
+          channel: "temp_c",
+          start: "2025-03-19 16:00",
+          end: "2025-04-11 23:50",
+          issue: "daytime radiation exposure bias",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "Daytime (GHI>400 W/m2) temp_c biased +2.15 C across 2 peers while nighttime (GHI=0) residual stayed -0.10 C (nighttime readings remain unbiased)."
+        },
+        {
+          id: "S04-2",
+          channel: "rain_mm",
+          start: "2025-03-29 02:50",
+          end: "2025-04-02 16:30",
+          issue: "rain gauge blockage and dump",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "Recorded 0.0 mm while 4 peers recorded 28.0-44.6 mm followed by 33.4 mm dry-air dump; corroborated by maintenance (2025-04-02)."
+        }
+      ]
+    },
+    {
+      id: "S05",
+      name: "Eastside Rec Centre",
+      meta: "1,644 m elevation · 10-min logging · 6,048 observations",
+      status: "Use unaffected readings",
+      statusClass: "st-part",
+      summary: "Humidity sensor saturated above 100% from 7 to 11 March. GPS logs also disagree with the install sheet latitude by 20.5 km.",
+      limitations: "Weather measurements are unaffected by the GPS metadata mismatch, which requires independent site verification.",
+      incidents: [
+        {
+          id: "S05-1",
+          channel: "rh_pct",
+          start: "2025-03-07 12:00",
+          end: "2025-03-11 00:00",
+          issue: "humidity sensor saturation",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "RH reached 105% (451 readings >100%) across 505 intervals (peers median 55%)."
+        },
+        {
+          id: "S05-2",
+          channel: "metadata",
+          start: "2025-03-01 00:00",
+          end: "2025-04-11 23:50",
+          issue: "unresolved GPS coordinate discrepancy",
+          action: "keep",
+          badgeClass: "p-amber",
+          note: "GPS median (39.7540, -104.8957) differs from stations.csv (39.5700, -104.8957) by 20.5 km; requires independent site verification; weather measurements unaffected."
+        }
+      ]
+    },
+    {
+      id: "S06",
+      name: "South Hills Fire Station",
+      meta: "1,891 m elevation · 10-min logging · 6,048 observations · PRIORITY VISIT",
+      status: "Correct before use",
+      statusClass: "st-corr",
+      summary: "Logger clock shifted 6 hours behind UTC after a 24 March battery swap, affecting every channel. Steady rain on 14 March was verified as real.",
+      limitations: "Correction (+360 min) must be applied specifically to the affected original file-order segment from 2025-03-24 10:10 onward (logged time), not to earlier valid UTC records.",
+      incidents: [
+        {
+          id: "S06-1",
+          channel: "all",
+          start: "2025-03-24 10:10",
+          end: "2025-04-11 17:50",
+          issue: "clock offset",
+          action: "correct",
+          badgeClass: "p-blue",
+          note: "Add +360 min (+6.0 h) to timestamp_utc for file segment 2025-03-24 10:10 to 2025-04-11 17:50: GPS offset -360.0 min (MAD 1s); nighttime GHI>20 W/m2 anomalies drop from 651 to 1; coincides with maintenance (2025-03-24); 0 collisions and continuous sequence post-correction."
+        },
+        {
+          id: "S06-2",
+          channel: "rain_mm",
+          start: "2025-03-14 12:50",
+          end: "2025-03-14 14:50",
+          issue: "steady light rain",
+          action: "keep",
+          badgeClass: "p-amber",
+          note: "13 consecutive 0.2 mm tips (2.6 mm total); corroborated by 4 peers recording 3.2-8.0 mm."
+        }
+      ]
+    },
+    {
+      id: "S07",
+      name: "Riverbend Farm",
+      meta: "1,525 m elevation · 10-min logging · 6,048 observations",
+      status: "Estimated correction",
+      statusClass: "st-est",
+      summary: "Replacement anemometer installed on 26 March reads roughly 0.27x of normal wind speed. All other channels are healthy.",
+      limitations: "The 3.71x correction factor is an estimate based on peer comparisons (sensitivity 3.51x-3.93x across 5 peers); no independent hardware calibration exists.",
+      incidents: [
+        {
+          id: "S07-1",
+          channel: "wind_kmh",
+          start: "2025-03-26 18:20",
+          end: "2025-04-11 23:50",
+          issue: "anemometer scaling error",
+          action: "correct",
+          badgeClass: "p-blue",
+          note: "Estimated relative scaling correction: multiply wind_kmh by 3.71 from 2025-03-26 18:20 onward (peer sensitivity 3.51x-3.93x across 5 peers, no independent hardware calibration); corroborated by maintenance note (2025-03-26)."
+        }
+      ]
+    },
+    {
+      id: "S08",
+      name: "Plains Grange Hall",
+      meta: "1,437 m elevation · 10-min logging · 5,978 raw rows",
+      status: "Correct before use",
+      statusClass: "st-corr",
+      summary: "35.7-hour communication gap (16-18 Mar) and 144 trailing duplicate rows replaying 5 April. Steady rain on 29-30 March is real.",
+      limitations: "Missing observations from the SIM outage cannot be reconstructed. Removing the 144 trailing duplicate rows preserves one valid original copy of 5 April.",
+      incidents: [
+        {
+          id: "S08-1",
+          channel: "all",
+          start: "2025-03-16 14:00",
+          end: "2025-03-18 01:30",
+          issue: "missing observations",
+          action: "exclude",
+          badgeClass: "p-red",
+          note: "214 consecutive 10-min intervals missing (35.7 h) (maintenance note 2025-03-17: communication/SIM outage)."
+        },
+        {
+          id: "S08-2",
+          channel: "all",
+          start: "2025-04-05 00:00",
+          end: "2025-04-05 23:50",
+          issue: "replayed data block",
+          action: "correct",
+          badgeClass: "p-blue",
+          note: "Remove 144 trailing duplicate rows replaying 2025-04-05 00:00 to 2025-04-05 23:50 and retain one valid original copy; corroborated by maintenance note (2025-04-05)."
+        },
+        {
+          id: "S08-3",
+          channel: "rain_mm",
+          start: "2025-03-29 23:10",
+          end: "2025-03-30 02:10",
+          issue: "steady light rain",
+          action: "keep",
+          badgeClass: "p-amber",
+          note: "19 consecutive 0.2 mm tips (3.8 mm total); corroborated by 3 peers recording 12.6-14.6 mm."
+        }
+      ]
+    }
+  ];
+
+  // Hourly mean GHI values (25 Mar - 11 Apr) from actual CSVs
+  var GHI_LOGGED = [0, 0, 0, 0, 0, 0, 10, 90, 250, 427, 577, 691, 745, 751, 693, 592, 457, 297, 115, 20, 1, 0, 0, 0];
+  var GHI_CORR   = [114.5, 19.3, 0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0.3, 9.8, 90.0, 249.6, 427.0, 577.1, 691.4, 744.9, 750.6, 692.6, 592.3, 457.4, 297.3];
+  var GHI_S03    = [109, 19, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 75, 211, 378, 531, 649, 729, 710, 643, 557, 427, 270];
+
+  var activeFilter = "all";
+  var selectedStationId = "S06";
+  var selectedIncidentId = "S06-1";
+
+  var stationListEl = document.getElementById("stationList");
+  var stationDetailEl = document.getElementById("stationDetail");
+  var timelineSvg = document.getElementById("interactiveTimelineSvg");
+  var inspectorEl = document.getElementById("timelineInspector");
+
+  function matchesFilter(stn, filter) {
+    if (filter === "all") return true;
+    if (filter === "clean") return stn.incidents.length === 0;
+    return stn.incidents.some(function (inc) { return inc.action === filter; });
+  }
+
+  function renderStationList() {
+    stationListEl.innerHTML = "";
+    var visible = STATIONS.filter(function (s) { return matchesFilter(s, activeFilter); });
+    if (!visible.some(function (s) { return s.id === selectedStationId; }) && visible.length > 0) {
+      selectedStationId = visible[0].id;
+    }
+
+    visible.forEach(function (stn) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "station-btn";
+      btn.setAttribute("aria-pressed", stn.id === selectedStationId ? "true" : "false");
+      btn.innerHTML =
+        '<span><span class="stn-btn-id">' + stn.id + '</span><span class="stn-btn-name">' + stn.name + '</span></span>' +
+        '<span class="status-label ' + stn.statusClass + '" style="font-size:11px; padding:2px 6px; border-radius:4px; border:1px solid currentColor;">' + stn.status + '</span>';
+      btn.addEventListener("click", function () {
+        selectedStationId = stn.id;
+        renderStationList();
+        renderStationDetail();
+      });
+      stationListEl.appendChild(btn);
+    });
+  }
+
+  function renderStationDetail() {
+    var stn = STATIONS.filter(function (s) { return s.id === selectedStationId; })[0];
+    if (!stn) return;
+
+    var html =
+      '<div class="detail-top">' +
+        '<div>' +
+          '<h3 style="font-size:18px; margin:0;">' + stn.id + ' &mdash; ' + stn.name + '</h3>' +
+          '<div class="detail-meta">' + stn.meta + '</div>' +
+        '</div>' +
+        '<span class="status-label ' + stn.statusClass + '" style="font-size:12px; font-weight:600; padding:3px 9px; border-radius:4px; border:1px solid currentColor;">' + stn.status + '</span>' +
+      '</div>' +
+      '<p style="margin:0 0 12px 0; font-size:14px;">' + stn.summary + '</p>';
+
+    if (stn.incidents.length === 0) {
+      html += '<div class="readout-bar" style="margin-bottom:12px;">No flagged incidents in <span class="mono">flags.csv</span>. All 6,048 intervals passed physical, temporal, and spatial checks.</div>';
+    } else {
+      html += '<div class="eyebrow" style="margin-bottom:8px;">Logged findings (' + stn.incidents.length + ')</div>';
+      stn.incidents.forEach(function (inc, idx) {
+        var expanded = idx === 0 ? "true" : "false";
+        var hiddenAttr = idx === 0 ? "" : " hidden";
+        html +=
+          '<div class="incident-item">' +
+            '<button type="button" class="incident-toggle" aria-expanded="' + expanded + '" data-inc-toggle="' + inc.id + '">' +
+              '<span class="incident-toggle-left">' +
+                '<span class="pill ' + inc.badgeClass + '">' + inc.action.toUpperCase() + '</span>' +
+                '<strong>' + inc.issue + '</strong>' +
+                '<span class="mono" style="color:var(--muted);">[' + inc.channel + '] ' + inc.start + ' &rarr; ' + inc.end + '</span>' +
+              '</span>' +
+              '<span style="font-size:12px; color:var(--muted);">' + (idx === 0 ? "Hide" : "Details") + '</span>' +
+            '</button>' +
+            '<div class="incident-body" id="inc-body-' + inc.id + '"' + hiddenAttr + '>' +
+              '<p><strong>Evidence &amp; instruction:</strong> ' + inc.note + '</p>' +
+            '</div>' +
+          '</div>';
+      });
+    }
+
+    html += '<p style="margin:12px 0 0 0; font-size:12.5px; color:var(--muted);"><strong>Uncertainty &amp; limitations:</strong> ' + stn.limitations + '</p>';
+    stationDetailEl.innerHTML = html;
+
+    stationDetailEl.querySelectorAll("[data-inc-toggle]").forEach(function (tbtn) {
+      tbtn.addEventListener("click", function () {
+        var id = tbtn.getAttribute("data-inc-toggle");
+        var body = document.getElementById("inc-body-" + id);
+        var isOpen = tbtn.getAttribute("aria-expanded") === "true";
+        tbtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        tbtn.lastElementChild.textContent = isOpen ? "Details" : "Hide";
+        if (isOpen) body.setAttribute("hidden", "");
+        else body.removeAttribute("hidden");
+      });
+    });
+  }
+
+  // Filter button wiring
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderStationList();
+      renderStationDetail();
+    });
+  });
+
+  // Priority inspect S06 button
+  document.getElementById("inspectS06Btn").addEventListener("click", function () {
+    activeFilter = "all";
+    selectedStationId = "S06";
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === "all" ? "true" : "false");
+    });
+    renderStationList();
+    renderStationDetail();
+    document.getElementById("stations").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Render Interactive Timeline SVG
+  function parseUtcMs(s) {
+    var parts = s.split(/[- :]/);
+    return Date.UTC(+parts[0], +parts[1] - 1, +parts[2], +parts[3], +parts[4]);
+  }
+
+  var T_START = parseUtcMs("2025-03-01 00:00");
+  var T_END = parseUtcMs("2025-04-12 00:00");
+  var X0 = 128;
+  var W_TOT = 372;
+
+  function xPos(utcStr) {
+    return X0 + ((parseUtcMs(utcStr) - T_START) / (T_END - T_START)) * W_TOT;
+  }
+
+  function renderTimeline() {
+    var ns = "http://www.w3.org/2000/svg";
+    timelineSvg.innerHTML = "";
+
+    var weekLabels = [
+      { label: "1 Mar", t: "2025-03-01 00:00" },
+      { label: "8 Mar", t: "2025-03-08 00:00" },
+      { label: "15 Mar", t: "2025-03-15 00:00" },
+      { label: "22 Mar", t: "2025-03-22 00:00" },
+      { label: "29 Mar", t: "2025-03-29 00:00" },
+      { label: "5 Apr", t: "2025-04-05 00:00" },
+      { label: "11 Apr", t: "2025-04-11 23:50" }
+    ];
+
+    weekLabels.forEach(function (wk, idx) {
+      var x = xPos(wk.t);
+      var line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", x.toFixed(1));
+      line.setAttribute("x2", x.toFixed(1));
+      line.setAttribute("y1", "16");
+      line.setAttribute("y2", "212");
+      line.setAttribute("stroke", "#DDE4DA");
+      line.setAttribute("stroke-width", "0.8");
+      timelineSvg.appendChild(line);
+
+      var txt = document.createElementNS(ns, "text");
+      txt.setAttribute("x", idx === weekLabels.length - 1 ? (x - 4).toFixed(1) : (x + 2).toFixed(1));
+      txt.setAttribute("y", "11");
+      txt.setAttribute("font-size", "8");
+      txt.setAttribute("font-weight", "700");
+      txt.setAttribute("fill", "#68796E");
+      if (idx === weekLabels.length - 1) txt.setAttribute("text-anchor", "end");
+      txt.textContent = wk.label;
+      timelineSvg.appendChild(txt);
+    });
+
+    var yPositions = [28, 50, 72, 97, 124, 147, 170, 193];
+    STATIONS.forEach(function (stn, idx) {
+      var y = yPositions[idx];
+      var lbl = document.createElementNS(ns, "text");
+      lbl.setAttribute("x", "2");
+      lbl.setAttribute("y", String(y + 8));
+      lbl.setAttribute("font-size", "8.6");
+      lbl.setAttribute("font-weight", "700");
+      lbl.setAttribute("fill", "#172C22");
+      lbl.textContent = stn.id + " " + stn.name.split(" ")[0];
+      timelineSvg.appendChild(lbl);
+
+      if (stn.id === "S04") {
+        // Two separate channel tracks for S04
+        [y - 2, y + 8].forEach(function (ty) {
+          var tr = document.createElementNS(ns, "rect");
+          tr.setAttribute("x", String(X0));
+          tr.setAttribute("y", String(ty));
+          tr.setAttribute("width", String(W_TOT));
+          tr.setAttribute("height", "6.5");
+          tr.setAttribute("rx", "1.5");
+          tr.setAttribute("fill", "#EAECE6");
+          timelineSvg.appendChild(tr);
+        });
+      } else {
+        var track = document.createElementNS(ns, "rect");
+        track.setAttribute("x", String(X0));
+        track.setAttribute("y", String(y));
+        track.setAttribute("width", String(W_TOT));
+        track.setAttribute("height", "10");
+        track.setAttribute("rx", "2");
+        track.setAttribute("fill", "#EAECE6");
+        timelineSvg.appendChild(track);
+      }
+
+      // Right-hand channel/summary label (never over bars)
+      var rLbl = document.createElementNS(ns, "text");
+      rLbl.setAttribute("x", String(X0 + W_TOT + 10));
+      rLbl.setAttribute("y", String(y + 8));
+      rLbl.setAttribute("font-size", "8");
+      rLbl.setAttribute("fill", stn.incidents.length === 0 ? "#68796E" : "#172C22");
+      var shortTags = {
+        S01: "No significant faults",
+        S02: "[Pressure] -6.70 hPa",
+        S03: "[Temp] flatline & 4 spikes",
+        S04: "[Temp] day bias; [Rain] block",
+        S05: "[RH] >100%; [Meta] GPS",
+        S06: "[All] clock -6 h; [Rain] kept",
+        S07: "[Wind] x3.71 estimate",
+        S08: "[All] gap & dup; [Rain] kept"
+      };
+      rLbl.textContent = shortTags[stn.id];
+      timelineSvg.appendChild(rLbl);
+
+      // Draw each incident
+      stn.incidents.forEach(function (inc, incIdx) {
+        var g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "tl-item" + (inc.id === selectedIncidentId ? " selected" : ""));
+        g.setAttribute("role", "button");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("aria-label", stn.id + " " + inc.channel + " " + inc.issue + " from " + inc.start + " to " + inc.end);
+
+        var x1 = xPos(inc.start);
+        var x2 = xPos(inc.end);
+        var fill = inc.id === "S06-1" ? "#193E30" : (inc.action === "correct" ? "#396E98" : (inc.action === "exclude" ? "#B35A49" : "#99691F"));
+
+        if (inc.issue === "sensor error spike") {
+          var poly = document.createElementNS(ns, "polygon");
+          var cy = y + 5;
+          poly.setAttribute("points", x1.toFixed(1) + "," + (cy - 5) + " " + (x1 + 4.5).toFixed(1) + "," + cy + " " + x1.toFixed(1) + "," + (cy + 5) + " " + (x1 - 4.5).toFixed(1) + "," + cy);
+          poly.setAttribute("fill", fill);
+          poly.setAttribute("stroke", "#FFFFFF");
+          poly.setAttribute("stroke-width", "0.8");
+          g.appendChild(poly);
+        } else if (inc.action === "keep" && inc.channel === "metadata") {
+          var cMeta = document.createElementNS(ns, "circle");
+          cMeta.setAttribute("cx", String(X0 + 6));
+          cMeta.setAttribute("cy", String(y + 5));
+          cMeta.setAttribute("r", "4");
+          cMeta.setAttribute("fill", fill);
+          g.appendChild(cMeta);
+        } else if (inc.action === "keep") {
+          var cKeep = document.createElementNS(ns, "circle");
+          cKeep.setAttribute("cx", ((x1 + x2) / 2).toFixed(1));
+          cKeep.setAttribute("cy", String(y + 5));
+          cKeep.setAttribute("r", "4.2");
+          cKeep.setAttribute("fill", fill);
+          cKeep.setAttribute("stroke", "#FFFFFF");
+          cKeep.setAttribute("stroke-width", "0.8");
+          g.appendChild(cKeep);
+        } else {
+          var rect = document.createElementNS(ns, "rect");
+          var barY = stn.id === "S04" ? (incIdx === 0 ? y - 2 : y + 8) : y;
+          var barH = stn.id === "S04" ? 6.5 : 10;
+          rect.setAttribute("x", x1.toFixed(1));
+          rect.setAttribute("y", String(barY));
+          rect.setAttribute("width", Math.max(5, x2 - x1).toFixed(1));
+          rect.setAttribute("height", String(barH));
+          rect.setAttribute("rx", "2");
+          rect.setAttribute("fill", fill);
+          g.appendChild(rect);
+        }
+
+        function selectThis() {
+          selectedIncidentId = inc.id;
+          selectedStationId = stn.id;
+          renderStationList();
+          renderStationDetail();
+          renderTimeline();
+          renderInspector(stn, inc);
+        }
+
+        g.addEventListener("click", selectThis);
+        g.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectThis();
+          }
+        });
+
+        timelineSvg.appendChild(g);
+      });
+    });
+  }
+
+  function renderInspector(stn, inc) {
+    inspectorEl.innerHTML =
+      '<div class="eyebrow">Selected incident &middot; ' + stn.id + '</div>' +
+      '<h3 style="margin-bottom:8px;">' + inc.issue + '</h3>' +
+      '<div class="pill-row" style="margin:0 0 10px 0;">' +
+        '<span class="pill ' + inc.badgeClass + '">' + inc.action.toUpperCase() + '</span>' +
+        '<span class="pill p-green">Channel: ' + inc.channel + '</span>' +
+      '</div>' +
+      '<p style="font-size:13px; margin:0 0 8px 0;"><strong>Start:</strong> <span class="mono">' + inc.start + '</span><br><strong>End:</strong> <span class="mono">' + inc.end + '</span></p>' +
+      '<p style="font-size:13.5px; margin:0;"><strong>Evidence &amp; action:</strong> ' + inc.note + '</p>';
+  }
+
+  // Interactive S06 Sunlight Chart Series Toggles & Point Inspection
+  var visibleSeries = { logged: true, corrected: true, s03: true };
+  var pointsLayer = document.getElementById("s06PointsLayer");
+  var s06Readout = document.getElementById("s06Readout");
+
+  document.querySelectorAll(".series-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-series");
+      visibleSeries[key] = !visibleSeries[key];
+      btn.setAttribute("aria-pressed", visibleSeries[key] ? "true" : "false");
+      document.getElementById("series-" + key).style.display = visibleSeries[key] ? "" : "none";
+    });
+  });
+
+  (function buildS06Points() {
+    var ns = "http://www.w3.org/2000/svg";
+    for (var h = 0; h < 24; h++) {
+      var x = 48 + (h / 23) * (412 - 48);
+      var y = 128 - (GHI_CORR[h] / 850) * (128 - 20);
+      var dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", x.toFixed(1));
+      dot.setAttribute("cy", y.toFixed(1));
+      dot.setAttribute("r", "3.4");
+      dot.setAttribute("fill", "#396E98");
+      dot.setAttribute("stroke", "#FFFFFF");
+      dot.setAttribute("stroke-width", "1");
+      dot.setAttribute("tabindex", "0");
+      dot.setAttribute("role", "button");
+      dot.setAttribute("aria-label", "Hour " + (h < 10 ? "0" + h : h) + ":00 UTC sunlight values");
+      (function (hour) {
+        function showHour() {
+          var hStr = (hour < 10 ? "0" + hour : String(hour)) + ":00 UTC";
+          var parts = ["<strong>" + hStr + "</strong>"];
+          if (visibleSeries.logged) parts.push("S06 logged: " + GHI_LOGGED[hour].toFixed(0) + " W/m&sup2;");
+          if (visibleSeries.corrected) parts.push("S06 corrected (+6 h): " + GHI_CORR[hour].toFixed(1) + " W/m&sup2;");
+          if (visibleSeries.s03) parts.push("S03 reference: " + GHI_S03[hour].toFixed(0) + " W/m&sup2;");
+          s06Readout.innerHTML = parts.join(" &middot; ");
+        }
+        dot.addEventListener("click", showHour);
+        dot.addEventListener("focus", showHour);
+      })(h);
+      pointsLayer.appendChild(dot);
+    }
+  })();
+
+  // Sticky Nav Highlight on Scroll
+  var navLinks = document.querySelectorAll(".nav-link[data-section]");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute("id");
+          navLinks.forEach(function (lnk) {
+            lnk.classList.toggle("active", lnk.getAttribute("data-section") === id);
+          });
+        }
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    ["overview", "stations", "evidence", "field-visit"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
+  // Print Button
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+
+  // Initial Render
+  renderStationList();
+  renderStationDetail();
+  renderTimeline();
+  renderInspector(STATIONS[5], STATIONS[5].incidents[0]);
+})();
+</script>
+</body>
+</html>

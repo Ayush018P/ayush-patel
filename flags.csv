@@ -1,0 +1,17 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,pressure_hpa,2025-03-21 18:00,2025-04-11 23:50,pressure calibration offset,correct,Add -6.70 hPa to pressure_hpa from 2025-03-21 18:00 onward to restore historical relative consistency (no absolute barometric reference): +6.70 hPa step across 5 peers (range +6.50 to +6.95 hPa); corroborated by maintenance note (2025-03-21).
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,sensor error spike,exclude,Isolated temp_c=-40.0 C deviates -35.9 C from peer median (-4.1 C) and local trend.
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,sensor error spike,exclude,"Physically implausible temp_c=85.0 (outside [-50.0, 60.0])."
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,sensor flatline,exclude,temp_c stuck at 6.5 for 481 consecutive intervals (80.2 h); peer std=5.49.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,sensor error spike,exclude,Isolated temp_c=-40.0 C deviates -48.2 C from peer median (8.2 C) and local trend.
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,sensor error spike,exclude,"Physically implausible temp_c=85.0 (outside [-50.0, 60.0])."
+S04,temp_c,2025-03-19 16:00,2025-04-11 23:50,daytime radiation exposure bias,exclude,Daytime (GHI>400 W/m2) temp_c biased +2.15 C across 2 peers while nighttime (GHI=0) residual stayed -0.10 C (nighttime readings remain unbiased).
+S04,rain_mm,2025-03-29 02:50,2025-04-02 16:30,rain gauge blockage and dump,exclude,Recorded 0.0 mm while 4 peers recorded 28.0-44.6 mm followed by 33.4 mm dry-air dump; corroborated by maintenance (2025-04-02).
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,unresolved GPS coordinate discrepancy,keep,"GPS median (39.7540, -104.8957) differs from stations.csv (39.5700, -104.8957) by 20.5 km; requires independent site verification; weather measurements unaffected."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,humidity sensor saturation,exclude,RH reached 105% (451 readings >100%) across 505 intervals (peers median 55%).
+S06,rain_mm,2025-03-14 12:50,2025-03-14 14:50,steady light rain,keep,13 consecutive 0.2 mm tips (2.6 mm total); corroborated by 4 peers recording 3.2-8.0 mm.
+S06,all,2025-03-24 10:10,2025-04-11 17:50,clock offset,correct,Add +360 min (+6.0 h) to timestamp_utc for file segment 2025-03-24 10:10 to 2025-04-11 17:50: GPS offset -360.0 min (MAD 1s); nighttime GHI>20 W/m2 anomalies drop from 651 to 1; coincides with maintenance (2025-03-24); 0 collisions and continuous sequence post-correction.
+S07,wind_kmh,2025-03-26 18:20,2025-04-11 23:50,anemometer scaling error,correct,"Estimated relative scaling correction: multiply wind_kmh by 3.71 from 2025-03-26 18:20 onward (peer sensitivity 3.51x-3.93x across 5 peers, no independent hardware calibration); corroborated by maintenance note (2025-03-26)."
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing observations,exclude,214 consecutive 10-min intervals missing (35.7 h) (maintenance note 2025-03-17: communication/SIM outage).
+S08,rain_mm,2025-03-29 23:10,2025-03-30 02:10,steady light rain,keep,19 consecutive 0.2 mm tips (3.8 mm total); corroborated by 3 peers recording 12.6-14.6 mm.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,replayed data block,correct,Remove 144 trailing duplicate rows replaying 2025-04-05 00:00 to 2025-04-05 23:50 and retain one valid original copy; corroborated by maintenance note (2025-04-05).
