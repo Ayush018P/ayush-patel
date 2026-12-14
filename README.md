@@ -1,6 +1,5 @@
 Full Name: Ayush Patel  
-Email: ayushnjp@gmail.com  
-Video: https://drive.google.com/file/d/1X0-IrB_xBaalUQDhRHC7P_hGfBE7KglV/view?usp=sharing  
+Email: ayushnjp@gmail.com
 Run: python checker.py /path/to/data-pack
 
 # RIDGELINE — Weather Data Integrity & Reliability Engine
